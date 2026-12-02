@@ -6,7 +6,7 @@
     "solution": "Mobile App",
     "year": 2025,
     "logo": "forageScan",
-    "thumbnail": "projects/forage-scan/cover.jpg",
+    "thumbnail": "projects/forage-scan/portfolio-thumb.jpg",
     "scenario": "Module brief",
     "tagline": "Empowering safe foraging through technology.",
     "shortDescription": "Identify edible mushrooms and avoid toxic lookalikes with image recognition.",
@@ -30,8 +30,11 @@
     "highlights": [],
     "status": "",
     "gallery": [
-      "projects/forage-scan/phones.jpg",
-      "projects/forage-scan/4.jpg"
+      "projects/forage-scan/portfolio-1.jpg",
+      "projects/forage-scan/portfolio-2.jpg",
+      "projects/forage-scan/portfolio-3.jpg",
+      "projects/forage-scan/portfolio-4.jpg",
+      "projects/forage-scan/portfolio-5.jpg"
     ],
     "wireframes": [
       "projects/forage-scan/1.jpg",
@@ -86,7 +89,8 @@
     "team": [],
     "status": "",
     "gallery": [
-      "projects/tutoraid/g1.jpg"
+      "projects/tutoraid/portfolio-2.jpg",
+      "projects/tutoraid/portfolio-3.jpg"
     ]
   },
   {
@@ -95,7 +99,7 @@
     "type": "Interactive Development",
     "solution": "React Web App",
     "year": 2025,
-    "thumbnail": "projects/disney-finder/cover.jpg",
+    "thumbnail": "projects/disney-finder/portfolio-thumb.jpg",
     "scenario": "Module brief",
     "tagline": "Discover the best of Disney+ with ease.",
     "shortDescription": "Discover high-quality Disney+ titles by rating, not endless scrolling.",
@@ -125,7 +129,8 @@
     "team": [],
     "status": "",
     "gallery": [
-      "projects/disney-finder/g1.jpg"
+      "projects/disney-finder/portfolio-1.jpg",
+      "projects/disney-finder/portfolio-2.jpg"
     ]
   },
   {
@@ -134,7 +139,7 @@
     "type": "Interactive Development",
     "solution": "React Web App",
     "year": 2025,
-    "thumbnail": "projects/psychedelic-pixels/cover.jpg",
+    "thumbnail": "projects/psychedelic-pixels/portfolio-thumb.jpg",
     "scenario": "Module brief",
     "tagline": "Celebrating the bizarre and extraordinary in art.",
     "shortDescription": "An e-commerce site for unconventional, surreal and imaginative art.",
@@ -180,7 +185,7 @@
     "type": "UX Design",
     "solution": "Design System",
     "year": 2025,
-    "thumbnail": "projects/spoonful/cover.jpg",
+    "thumbnail": "projects/spoonful/portfolio-thumb.jpg",
     "scenario": "Module brief",
     "tagline": "Loud but classy: a brand for Broadway lovers.",
     "shortDescription": "A design system for a Broadway-inspired cuisine festival.",
@@ -208,11 +213,11 @@
     ],
     "status": "",
     "gallery": [
-      "projects/spoonful/1.jpg",
-      "projects/spoonful/2.jpg",
-      "projects/spoonful/3.jpg",
-      "projects/spoonful/4.jpg",
-      "projects/spoonful/6.jpg"
+      "projects/spoonful/portfolio-1.jpg",
+      "projects/spoonful/portfolio-2.jpg",
+      "projects/spoonful/portfolio-3.jpg",
+      "projects/spoonful/portfolio-4.jpg",
+      "projects/spoonful/portfolio-5.jpg"
     ],
     "wireframes": [
       "projects/spoonful/5.jpg"
@@ -251,7 +256,7 @@
     "type": "Interactive Development",
     "solution": "React Native App",
     "year": 2026,
-    "thumbnail": "projects/whelmer/phones.jpg",
+    "thumbnail": "projects/whelmer/portfolio-thumb.jpg",
     "scenario": "Personal project",
     "shortDescription": "A calm, ADHD-friendly focus and task app with an AI companion named Milo.",
     "fullDescription": "Whelmer turns big goals into tiny steps. Milo, a Groq-powered AI friend, breaks tasks down, a personalised plan shapes replies and deadlines, and a vinyl-style Focus Zone timer adds soundscapes and gentle reminders.",
@@ -287,7 +292,12 @@
     ],
     "team": [],
     "status": "",
-    "gallery": []
+    "gallery": [
+      "projects/whelmer/portfolio-1.jpg",
+      "projects/whelmer/portfolio-2.jpg",
+      "projects/whelmer/portfolio-3.jpg",
+      "projects/whelmer/portfolio-4.jpg"
+    ]
   },
   {
     "id": "proj-008",
@@ -295,7 +305,7 @@
     "type": "Interactive Development",
     "solution": "Electron App",
     "year": 2026,
-    "thumbnail": "projects/sheisdesign/cover.jpg",
+    "thumbnail": "projects/sheisdesign/portfolio-thumb.jpg",
     "scenario": "Module brief",
     "shortDescription": "A mentorship and events desktop app connecting South African women in design with mentors and sponsors.",
     "fullDescription": "An NGO platform built as a React + Electron desktop app on a .NET 10 API with PostgreSQL. I led the team, built the admin dashboard, auth and judge flows, and helped normalise the database.",
@@ -429,10 +439,11 @@
     "status": "",
     "tagline": "Making it easy to help.",
     "gallery": [
-      "projects/amadea-safehouse/2.jpg",
-      "projects/amadea-safehouse/3.jpg",
-      "projects/amadea-safehouse/4.jpg",
-      "projects/amadea-safehouse/5.jpg"
+      "projects/amadea-safehouse/portfolio-1.jpg",
+      "projects/amadea-safehouse/portfolio-2.jpg",
+      "projects/amadea-safehouse/portfolio-3.jpg",
+      "projects/amadea-safehouse/portfolio-4.jpg",
+      "projects/amadea-safehouse/portfolio-5.jpg"
     ],
     "wireframes": [
       "projects/amadea-safehouse/1.jpg"
@@ -470,11 +481,11 @@
     ],
     "status": "",
     "gallery": [
-      "projects/storyweave/phones.jpg",
-      "projects/storyweave/2.jpg",
-      "projects/storyweave/3.jpg",
-      "projects/storyweave/4.jpg",
-      "projects/storyweave/5.jpg"
+      "projects/storyweave/portfolio-1.jpg",
+      "projects/storyweave/portfolio-2.jpg",
+      "projects/storyweave/portfolio-3.jpg",
+      "projects/storyweave/portfolio-4.jpg",
+      "projects/storyweave/portfolio-5.jpg"
     ],
     "tagline": "Stories you draw, write and share."
   },
@@ -513,11 +524,12 @@
     ],
     "status": "",
     "gallery": [
-      "projects/nia/phones.jpg",
-      "projects/nia/1.jpg",
-      "projects/nia/2.jpg",
-      "projects/nia/3.jpg",
-      "projects/nia/4.jpg"
+      "projects/nia/portfolio-1.jpg",
+      "projects/nia/portfolio-2.jpg",
+      "projects/nia/portfolio-3.jpg",
+      "projects/nia/portfolio-4.jpg",
+      "projects/nia/portfolio-5.jpg",
+      "projects/nia/portfolio-6.jpg"
     ]
   },
   {
@@ -554,15 +566,16 @@
     ],
     "status": "",
     "gallery": [
-      "projects/masterchef-broadway/phones.jpg",
-      "projects/masterchef-broadway/2.jpg",
-      "projects/masterchef-broadway/3.jpg",
-      "projects/masterchef-broadway/4.jpg"
+      "projects/masterchef-broadway/portfolio-1.jpg",
+      "projects/masterchef-broadway/portfolio-2.jpg",
+      "projects/masterchef-broadway/portfolio-3.jpg",
+      "projects/masterchef-broadway/portfolio-4.jpg",
+      "projects/masterchef-broadway/portfolio-5.jpg"
     ]
   },
   {
     "id": "proj-014",
-    "thumbnail": "projects/get-up-and-go/phones.jpg",
+    "thumbnail": "projects/get-up-and-go/portfolio-thumb.jpg",
     "scenario": "Module brief",
     "tagline": "A geolocation habit breaker.",
     "reflection": "I loved building Get Up & Go. They asked for a mobile app and I handed in an app with a partner web portal as well, so I definitely went over scope, but it is one of the projects I am proudest of. I love that I can open it on my own phone anywhere, anytime.",
@@ -607,7 +620,12 @@
     ],
     "team": [],
     "status": "",
-    "gallery": []
+    "gallery": [
+      "projects/get-up-and-go/portfolio-1.jpg",
+      "projects/get-up-and-go/portfolio-2.jpg",
+      "projects/get-up-and-go/portfolio-3.jpg",
+      "projects/get-up-and-go/portfolio-4.jpg"
+    ]
   },
   {
     "id": "proj-015",
@@ -648,7 +666,10 @@
     ],
     "status": "",
     "gallery": [
-      "projects/makerspace/4.jpg"
+      "projects/makerspace/portfolio-1.jpg",
+      "projects/makerspace/portfolio-2.jpg",
+      "projects/makerspace/portfolio-4.jpg",
+      "projects/makerspace/portfolio-6.jpg"
     ]
   },
   {
@@ -689,9 +710,11 @@
     ],
     "status": "",
     "gallery": [
-      "projects/uplifters/3.jpg",
-      "projects/uplifters/4.jpg",
-      "projects/uplifters/5.jpg"
+      "projects/uplifters/portfolio-1.jpg",
+      "projects/uplifters/portfolio-2.jpg",
+      "projects/uplifters/portfolio-3.jpg",
+      "projects/uplifters/portfolio-4.jpg",
+      "projects/uplifters/portfolio-5.jpg"
     ],
     "wireframes": [
       "projects/uplifters/2.jpg"
@@ -730,8 +753,11 @@
     ],
     "status": "",
     "gallery": [
-      "projects/hackathon/4.jpg",
-      "projects/hackathon/5.jpg"
+      "projects/hackathon/portfolio-1.jpg",
+      "projects/hackathon/portfolio-2.jpg",
+      "projects/hackathon/portfolio-3.jpg",
+      "projects/hackathon/portfolio-4.jpg",
+      "projects/hackathon/portfolio-5.jpg"
     ],
     "volumeWarning": true
   },
