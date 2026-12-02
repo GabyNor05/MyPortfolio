@@ -1,8 +1,8 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { FaFigma, FaGithub, FaBehance, FaApple, FaGooglePlay, FaLinkedin } from "react-icons/fa";
 import Modal from "../../components/Modal";
-import { ArrowLeft, ArrowRight, Globe, X, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Globe, X, ChevronLeft, ChevronRight, Play, Swords, Compass, Quote, Users, Wrench, Sparkles } from "lucide-react";
 import { useProjects, isRealUrl } from "../../lib/useProjects";
 import { img } from "../../lib/assets";
 import { doc, setDoc, increment } from "firebase/firestore";
@@ -34,7 +34,10 @@ export default function ProjectPage() {
   const mediaRef = useRef(null);
   const shotsRef = useRef(null);
   const [fade, setFade] = useState(false);
-  const [railH, setRailH] = useState(null);
+  const [sp, setSp] = useSearchParams();
+  const layout = ["a","b","c"].includes(sp.get("layout")) ? sp.get("layout") : "a";
+  const [tab, setTab] = useState("adventure");
+  const [open, setOpen] = useState("adventure");
   useEffect(() => {
     if (box === null) return;
     const n = box.list.length;
@@ -60,14 +63,6 @@ export default function ProjectPage() {
   const sorted = [...projects].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
   const i = sorted.findIndex((p) => p.id === id);
   const p = sorted[i];
-
-  // keep the right-hand column no taller than the media on the left
-  useLayoutEffect(() => {
-    const el = mediaRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => setRailH(window.innerWidth > 900 ? el.getBoundingClientRect().height : null));
-    ro.observe(el); return () => ro.disconnect();
-  });
 
   useLayoutEffect(() => {
     const el = shotsRef.current; if (!el) return;
@@ -105,24 +100,10 @@ export default function ProjectPage() {
     </section>
   );
 
-  return (
-    <div className="pp">
-      <Link to="/" className="thin" style={{ display: "inline-flex" }}><ArrowLeft size={14} />Back to the sheet</Link>
-      <div className="eyebrow" style={{ marginTop: 22 }}>{p.type} · {p.solution} · {p.year}{p.status ? ` · ${p.status}` : ""}</div>
-      <div className="pp-head">
-        <h1 className="h1" style={{ margin: 0 }}>{p.title}</h1>
-        {links.length > 0 && (
-          <div className="pp-links">
-            {links.map((a, k) => isProto(p, a)
-              ? <button type="button" key={a.url} className={k === 0 ? "solid" : "thin"} style={{ minHeight: 38 }} onClick={() => setLoud(a)}>{linkIcon(a)}{a.label}</button>
-              : <a key={a.url} className={k === 0 ? "solid" : "thin"} style={{ minHeight: 38 }} href={a.url} target="_blank" rel="noopener noreferrer">{linkIcon(a)}{a.label}</a>)}
-          </div>
-        )}
-      </div>
-      {real(p.tagline) && <div className="sub">{p.tagline}</div>}
-      {showTeam && real(p.role) && <div className="pp-role"><b>My role:</b> {p.role}</div>}
-      <div className="pp-top">
-        <div className="pp-media" ref={mediaRef}>
+  const partyEl = showTeam ? <div className="party">{p.team.map((t) => { const m = member(t); const inner = <><span className="party-av" aria-hidden="true">{initials(m.name)}</span><span>{m.name}</span></>; return m.url ? <a key={t} className="party-chip link" href={m.url} target="_blank" rel="noopener noreferrer" aria-label={`${m.name}, opens their profile`}>{inner}</a> : <span key={t} className="party-chip">{inner}</span>; })}</div> : null;
+  const toolsEl = tools.length > 0 ? <div className="pp-pills">{tools.map((t) => <span className="pill" key={t}>{t}</span>)}</div> : null;
+  const media = (
+    <div className="pp-media" ref={mediaRef}>
           {slots.length === 0 ? <div className="media">{p.title} · images coming soon</div> : (
             <>
               <div className="pp-stage">
@@ -148,22 +129,100 @@ export default function ProjectPage() {
             </>
           )}
         </div>
-        <aside className="pp-rail" style={railH ? { maxHeight: railH } : undefined}>
-          <Block title="The adventure"><p className="lede" style={{ margin: 0 }}>{adventure}</p></Block>
-          {tools.length > 0 && (
-            <div className="rail-tools">
-              <div className="eyebrow" style={{ fontSize: 12, letterSpacing: ".16em", color: "var(--muted)", marginBottom: 8 }}>Tools</div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{tools.map((t) => <span className="pill" key={t}>{t}</span>)}</div>
-            </div>
-          )}
-          {quest && <Block title="The quest (the brief)"><p className="lede" style={{ margin: 0 }}>{quest}</p></Block>}
-          {showTeam && (
-            <Block title="Party">
-              <div className="party">{p.team.map((t) => { const m = member(t); const inner = <><span className="party-av" aria-hidden="true">{initials(m.name)}</span><span>{m.name}</span></>; return m.url ? <a key={t} className="party-chip link" href={m.url} target="_blank" rel="noopener noreferrer" aria-label={`${m.name}, opens their profile`}>{inner}</a> : <span key={t} className="party-chip">{inner}</span>; })}</div>
-            </Block>
-          )}
+  );
+  const hl = p.highlights || [];
+  const refl = real(p.reflection);
+  const story = real(p.fullDescription) && real(p.fullDescription) !== adventure ? p.fullDescription : null;
+  const questEl = quest && (
+    <div className="pp-quest"><span className="pp-quest-ico"><Swords size={20} /></span><div><div className="eyebrow" style={{ fontSize: 12, letterSpacing: ".16em" }}>The quest · the brief</div><p className="pp-quest-t">{quest}</p></div></div>
+  );
+  const Clamp = ({ text }) => { const [more, setMore] = useState(false); const long = text.length > 420; return (<div><p className={`lede pp-clamp ${long && !more ? "on" : ""}`} style={{ margin: 0 }}>{text}</p>{long && <button type="button" className="pp-more" onClick={() => setMore(!more)}>{more ? "Show less" : "Read more"}</button>}</div>); };
+  const switcher = (
+    <div className="pp-switch" role="group" aria-label="Preview layout">
+      <span>Layout</span>
+      {[["a", "Quest board"], ["b", "Storybook"], ["c", "Stat block"]].map(([k, n]) => <button key={k} type="button" aria-pressed={layout === k} onClick={() => setSp({ layout: k }, { replace: true })}>{k.toUpperCase()} · {n}</button>)}
+    </div>
+  );
+  const A = (
+    <>
+      {questEl}
+      <div className="pp-top pp-top-a">
+        {media}
+        <aside className="pp-rail">
+          <div className="pp-tabs" role="tablist">
+            {[["adventure", "Adventure"], hl.length ? ["highlights", "Highlights"] : null, refl ? ["reflection", "Reflection"] : null, showTeam || tools.length ? ["party", "Party & tools"] : null].filter(Boolean).map(([k, n]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{n}</button>)}
+          </div>
+          <div className="pp-tabbody">
+            {tab === "adventure" && <Clamp text={adventure} />}
+            {tab === "highlights" && <ul className="pp-list">{hl.map((h) => <li key={h}>{h}</li>)}</ul>}
+            {tab === "reflection" && <Clamp text={refl} />}
+            {tab === "party" && <>{showTeam && <><div className="pp-sub">Party</div>{partyEl}</>}{toolsEl && <><div className="pp-sub">Tools</div>{toolsEl}</>}</>}
+          </div>
         </aside>
       </div>
+      {story && <section className="panel" style={{ padding: 20, marginBottom: 16 }}><div className="eyebrow pp-eb">The full story</div><Clamp text={story} /></section>}
+    </>
+  );
+  const B = (
+    <>
+      <div className="pp-hero">{media}</div>
+      {questEl && <div className="pp-pull">{questEl}</div>}
+      <div className="pp-facts">
+        <div><Compass size={16} /><span>Type</span><b>{p.type}</b></div>
+        <div><Sparkles size={16} /><span>Year</span><b>{p.year}{p.status ? ` · ${p.status}` : ""}</b></div>
+        {showTeam && real(p.role) && <div><Users size={16} /><span>My role</span><b>{p.role}</b></div>}
+        {toolsEl && <div className="wide"><Wrench size={16} /><span>Tools</span>{toolsEl}</div>}
+        {partyEl && <div className="wide"><Users size={16} /><span>Party</span>{partyEl}</div>}
+      </div>
+      <section className="pp-story"><div className="eyebrow pp-eb">The adventure</div><p className="pp-story-t">{adventure}</p>{story && <p className="lede" style={{ margin: "12px 0 0" }}>{story}</p>}</section>
+      {hl.length > 0 && <div className="pp-cards">{hl.map((h, k) => <div className="pp-card" key={h}><span>{String(k + 1).padStart(2, "0")}</span><p>{h}</p></div>)}</div>}
+      {refl && <blockquote className="pp-refl"><Quote size={22} /><p>{refl}</p><cite>My reflection</cite></blockquote>}
+    </>
+  );
+  const sec = (k, title, body) => (
+    <section className="pp-acc" key={k}><button type="button" aria-expanded={open === k} onClick={() => setOpen(open === k ? "" : k)}><span>{title}</span><ChevronRight size={18} /></button>{open === k && <div className="pp-acc-b">{body}</div>}</section>
+  );
+  const C = (
+    <div className="pp-c">
+      <aside className="pp-stat">
+        <div className="pp-stat-row"><span>Type</span><b>{p.type}</b></div>
+        <div className="pp-stat-row"><span>Year</span><b>{p.year}</b></div>
+        {p.status && <div className="pp-stat-row"><span>Status</span><b>{p.status}</b></div>}
+        {showTeam && real(p.role) && <div className="pp-stat-row"><span>My role</span><b>{p.role}</b></div>}
+        {toolsEl && <div className="pp-stat-row col"><span>Tools</span>{toolsEl}</div>}
+        {partyEl && <div className="pp-stat-row col"><span>Party</span>{partyEl}</div>}
+      </aside>
+      <div className="pp-c-main">
+        {questEl}
+        {media}
+        <div className="pp-accs">
+          {sec("adventure", "The adventure", <p className="lede" style={{ margin: 0 }}>{adventure}</p>)}
+          {hl.length > 0 && sec("highlights", "Highlights", <ul className="pp-list">{hl.map((h) => <li key={h}>{h}</li>)}</ul>)}
+          {refl && sec("reflection", "Reflection", <p className="lede" style={{ margin: 0 }}>{refl}</p>)}
+          {story && sec("story", "The full story", <p className="lede" style={{ margin: 0 }}>{story}</p>)}
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="pp">
+      <Link to="/" className="thin" style={{ display: "inline-flex" }}><ArrowLeft size={14} />Back to the sheet</Link>
+      <div className="eyebrow" style={{ marginTop: 22 }}>{p.type} · {p.solution} · {p.year}{p.status ? ` · ${p.status}` : ""}</div>
+      <div className="pp-head">
+        <h1 className="h1" style={{ margin: 0 }}>{p.title}</h1>
+        {links.length > 0 && (
+          <div className="pp-links">
+            {links.map((a, k) => isProto(p, a)
+              ? <button type="button" key={a.url} className={k === 0 ? "solid" : "thin"} style={{ minHeight: 38 }} onClick={() => setLoud(a)}>{linkIcon(a)}{a.label}</button>
+              : <a key={a.url} className={k === 0 ? "solid" : "thin"} style={{ minHeight: 38 }} href={a.url} target="_blank" rel="noopener noreferrer">{linkIcon(a)}{a.label}</a>)}
+          </div>
+        )}
+      </div>
+      {real(p.tagline) && <div className="sub">{p.tagline}</div>}
+      {showTeam && real(p.role) && <div className="pp-role"><b>My role:</b> {p.role}</div>}
+      {switcher}
+      {layout === "a" ? A : layout === "b" ? B : C}
       {wires.length > 0 && (
         <Block title="Wireframes" style={{ marginBottom: 16 }}>
           <div className="wires">{wires.map((w, k) => <button key={w + k} type="button" className="wire" aria-label={`Open wireframe ${k + 1}`} onClick={() => openBox(wires, k)}><img src={img(w)} alt={`${p.title} wireframe ${k + 1}`} loading="lazy" /></button>)}</div>
@@ -179,13 +238,6 @@ export default function ProjectPage() {
           <div className="lb-count">{box.i + 1} / {box.list.length}</div>
         </div>
       )}
-      <div style={{ display: "grid", gap: 16 }}>
-        {(p.highlights || []).length > 0 && (
-          <Block title="Highlights"><ul className="pp-list">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul></Block>
-        )}
-        {real(p.fullDescription) && real(p.fullDescription) !== adventure && <Block title="The full story"><p className="lede" style={{ margin: 0 }}>{p.fullDescription}</p></Block>}
-        {real(p.reflection) && <Block title="Reflection"><p className="lede" style={{ margin: 0 }}>{p.reflection}</p></Block>}
-      </div>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, marginTop: 28, flexWrap: "wrap" }}>
         {prev ? <Link className="thin" to={`/project/${prev.id}`}><ArrowLeft size={14} />{prev.title}</Link> : <span />}
         {next ? <Link className="thin" to={`/project/${next.id}`}>{next.title}<ArrowRight size={14} /></Link> : <span />}
