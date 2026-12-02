@@ -9,6 +9,7 @@ import { auth, db, isFirebaseConfigured } from "../../../lib/firebase";
 import { ADMIN_EMAILS } from "../../../lib/firebaseConfig";
 import { projectData } from "../../../data/portfolioData";
 import SiteEditor from "./SiteEditor";
+import { normalizeProject } from "../../../lib/importProject";
 import { UploadField, UploadList } from "../../../components/admin/UploadField";
 import { useSettings } from "../../../lib/useSettings";
 import headshot from "../../../assets/home/headshot.jpg";
@@ -184,6 +185,8 @@ export default function Dashboard() {
   // leaving the editor with unsaved changes asks first
   const guard = (go) => { if (editing && edRef.current && edRef.current.dirty()) setAsk({ go }); else go(); };
   const [saving, setSaving] = useState(false);
+  const [importMsg, setImportMsg] = useState(null);
+  const importRef = useRef(null);
   const [note, setNote] = useState("");
 
   useEffect(() => { if (isFirebaseConfigured) return onAuthStateChanged(auth, setUser); }, []);
@@ -239,6 +242,15 @@ export default function Dashboard() {
   const seed = async () => {
     try { for (const p of projectData) await setDoc(doc(db, "projects", p.id), p); setSource("firestore"); setProjects(projectData); setNote(`Copied ${projectData.length} projects from the code into Firestore.`); }
     catch (e) { setNote(e.message); }
+  };
+  const importFile = async (e) => {
+    const file = e.target.files && e.target.files[0]; e.target.value = "";
+    if (!file) return;
+    try {
+      const { project, warnings } = normalizeProject(JSON.parse(await file.text()));
+      setImportMsg({ ok: true, title: project.title, warnings });
+      guard(() => setEditing({ ...project, id: "" }));
+    } catch (err) { setImportMsg({ ok: false, error: err.message || "Could not read that file." }); }
   };
   const download = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(sorted, null, 2)], { type: "application/json" }));
@@ -368,12 +380,22 @@ export default function Dashboard() {
         </section>
       )}
 
+      {tab === "projects" && importMsg && (
+        <div className="panel adm-card" role="status" style={{ marginBottom: 12 }}>
+          {importMsg.ok ? <><b>Imported "{importMsg.title}"</b>. Review it below, then press Save project.</> : <b style={{ color: "var(--danger, #e0556b)" }}>{importMsg.error}</b>}
+          {importMsg.ok && importMsg.warnings.length > 0 && <ul style={{ margin: "8px 0 0 18px", fontSize: 13 }}>{importMsg.warnings.map((w, i) => <li key={i}>{w}</li>)}</ul>}
+          <div style={{ marginTop: 8 }}><button className="thin" onClick={() => setImportMsg(null)}>Dismiss</button></div>
+        </div>
+      )}
+
       {tab === "projects" && (editing ? (
-        <Editor key={editing.id || "new"} project={editing} onSave={save} onCancel={() => guard(() => setEditing(null))} saving={saving} apiRef={edRef} />
+        <Editor key={editing.id || "new-" + (editing.title || "")} project={editing} onSave={save} onCancel={() => guard(() => setEditing(null))} saving={saving} apiRef={edRef} />
       ) : (
         <section className="panel adm-card">
           <div className="btn-row" style={{ marginTop: 0 }}>
             <button className="solid" onClick={() => setEditing(blank())}><Plus size={15} />New project</button>
+            <button className="thin" onClick={() => importRef.current && importRef.current.click()}><UploadCloud size={14} />Import from JSON</button>
+            <input ref={importRef} type="file" accept="application/json,.json" style={{ display: "none" }} onChange={importFile} />
             <button className="thin" onClick={download}><Download size={14} />Download JSON</button>
             {isFirebaseConfigured && <button className="thin" onClick={seed}><UploadCloud size={14} />Reset Firestore from code</button>}
           </div>
