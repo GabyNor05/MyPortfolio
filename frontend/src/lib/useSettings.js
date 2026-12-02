@@ -60,7 +60,7 @@ function start() {
     if (s.exists()) {
       const d = s.data();
       if (!d.education && Array.isArray(d.experience)) { d.education = d.experience.filter((x) => EDU.test(x.role || "")); d.experience = d.experience.filter((x) => !EDU.test(x.role || "")); }
-      cache = { ...DEFAULTS, ...d, links: { ...DEFAULTS.links, ...(d.links || {}) }, cvLinks: { ...DEFAULTS.cvLinks, ...(d.cvLinks || {}) } };
+      cache = { ...DEFAULTS, ...d, cloudName: d.cloudName || DEFAULTS.cloudName, uploadPreset: d.uploadPreset || DEFAULTS.uploadPreset, links: { ...DEFAULTS.links, ...(d.links || {}) }, cvLinks: { ...DEFAULTS.cvLinks, ...(d.cvLinks || {}) } };
       subs.forEach((f) => f());
     }
   }, (e) => console.warn("Settings not loaded:", e.message));
